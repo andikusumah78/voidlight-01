@@ -1,7 +1,7 @@
 // VOIDLIGHT — screenshot setups. One job: put the game into a fixed,
 // readable state for each screenshot, so the judge sees the real game at
 // its best and every shot is reproducible from its seed.
-import { CHART_REWARD } from './config.js';
+import { CHART_REWARD, FUEL_BONUS_PER_UNIT } from './config.js';
 
 // state: {sector, ship, log, scan, phase, salvage, credits, clock, ...}
 export function applyShot(state, shot) {
@@ -31,8 +31,8 @@ export function applyShot(state, shot) {
     state.phase = 'playing';
     // Park the ship just off Ember with Tide in frame and two worlds done.
     const ember = byId('ember');
-    ship.x = ember.x - 210;
-    ship.y = ember.y + 90;
+    ship.x = ember.x - 160;
+    ship.y = ember.y + 60;
     ship.vx = 26;
     ship.vy = -12;
     ship.angle = Math.atan2(ship.vy, ship.vx);
@@ -45,8 +45,9 @@ export function applyShot(state, shot) {
   if (shot === 'scan') {
     state.phase = 'playing';
     const ember = byId('ember');
-    ship.x = ember.x - 260;
-    ship.y = ember.y - 40;
+    // Close enough to Ember that the ship and the pulse stay in frame.
+    ship.x = ember.x - 60;
+    ship.y = ember.y + 120;
     ship.vx = 18;
     ship.vy = 8;
     ship.angle = Math.atan2(ship.vy, ship.vx);
@@ -75,6 +76,10 @@ export function applyShot(state, shot) {
     ship.fuel = 41;
     state.salvage = 23;
     for (const w of sector.worlds) chart(w.id);
+    // Same score the live win transition computes: credits + fuel bonus
+    // + salvage bonus. (The overlay reads state.score, so a staged win
+    // must set it too — leaving it at 0 was the bug.)
+    state.score = state.credits + Math.round(ship.fuel) * FUEL_BONUS_PER_UNIT + state.salvage * 2;
     log.add('All eight worlds charted. The sector is ours.', state.clock);
     return;
   }
