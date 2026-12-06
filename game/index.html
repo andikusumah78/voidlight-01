@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VOIDLIGHT — Chart the Dark Sector</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #04060e; height: 100%; overflow: hidden; }
+  body { font-family: system-ui, -apple-system, sans-serif; color: #e8ecf5; }
+  #wrap { position: relative; width: 1280px; height: 720px; margin: 0 auto; top: 50%; transform: translateY(-50%); }
+  canvas { display: block; width: 1280px; height: 720px; background: #04060e; }
+  .hud { position: absolute; pointer-events: none; font-size: 14px; }
+  #hud-top { top: 12px; left: 14px; display: flex; gap: 18px; align-items: center; text-shadow: 0 1px 3px #000; }
+  #hud-top b { font-weight: 700; letter-spacing: 0.04em; }
+  #fuel-bar { width: 150px; height: 10px; background: rgba(232,236,245,0.18); border: 1px solid rgba(232,236,245,0.4); }
+  #fuel-fill { height: 100%; width: 100%; background: #7ee787; }
+  #objective { top: 44px; left: 14px; color: #ffd166; text-shadow: 0 1px 3px #000; }
+  #log-panel { left: 14px; bottom: 12px; width: 460px; }
+  #log-panel h2 { font-size: 11px; letter-spacing: 0.12em; color: #8b93a7; margin-bottom: 4px; }
+  #log-list { list-style: none; font-size: 13px; line-height: 1.5; text-shadow: 0 1px 3px #000; }
+  #log-list span { color: #8fb8e8; margin-right: 6px; }
+  #controls { right: 14px; bottom: 12px; text-align: right; color: #8b93a7; font-size: 12px; line-height: 1.6; text-shadow: 0 1px 3px #000; }
+  #dock-hint { left: 50%; bottom: 84px; transform: translateX(-50%); display: none; color: #ffd166; font-weight: 600; text-shadow: 0 1px 3px #000; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div class="hud" id="hud-top">
+    <span id="fuel-text">FUEL 100</span>
+    <div id="fuel-bar"><div id="fuel-fill"></div></div>
+    <b id="salvage">SALVAGE 0</b>
+    <b id="credits">CREDITS 0</b>
+    <b id="worlds">WORLDS 0/8</b>
+  </div>
+  <div class="hud" id="objective">Objective: chart 8 more worlds.</div>
+  <div class="hud" id="log-panel">
+    <h2>SURVEY LOG</h2>
+    <ul id="log-list"></ul>
+  </div>
+  <div class="hud" id="controls">WASD / arrows — thrust &nbsp;·&nbsp; click — set course<br>SPACE — scan &nbsp;·&nbsp; E — dock / salvage &nbsp;·&nbsp; P — pause</div>
+  <div class="hud" id="dock-hint"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
